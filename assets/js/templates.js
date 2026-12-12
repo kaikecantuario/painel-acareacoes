@@ -103,6 +103,8 @@ window.App.Templates = (function () {
       ``,
       `${row.problema} - ${row.base}`,
       `Nº: ${row.remessa}`,
+      `CLIENTE: ${row.destinatario || 'Cliente'}`,
+      `ENDEREÇO: ${row.endereco || 'N/A'}`,
       `EMBARCADOR: ${row.embarcador}`,
       `DATA DA BAIXA: ${row.dataBaixa}`,
       `ENTREGADOR: ${row.entregador}`,

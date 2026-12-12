@@ -50,6 +50,7 @@ window.App.Dominio = (function () {
     { id: 'embarcador',    label: 'Embarcador / Origem do pedido',  obrigatorio: false, candidatos: ['embarcador', 'loja', 'origem', 'origem do pedido', 'nome do embarcador', 'lojista', 'shipper', 'seller'] },
                                                                          
     { id: 'destinatario',  label: 'Nome do destinatário',           obrigatorio: false, candidatos: ['destinatario', 'destinatário', 'cliente', 'nome destainario', 'nome do destinatario', 'nome do destinatário', 'nome destinatario', 'nome destinatário', 'nome do cliente', 'recipient'] },
+    { id: 'endereco',      label: 'Endereço do destinatário',       obrigatorio: false, candidatos: ['endereco', 'endereço', 'endereco do destinatario', 'endereço do destinatário', 'endereco destinatario', 'endereco de entrega', 'endereço de entrega', 'endereco do cliente', 'endereço do cliente', 'logradouro', 'address'] },
     { id: 'rne',           label: 'RNE / Focal',                    obrigatorio: false, candidatos: ['rne', 'focal', 'numero rne', 'cod rne'] },
   ];
 
@@ -237,6 +238,7 @@ window.App.Dominio = (function () {
         embarcador:     mapa.embarcador ? normalizarEmbarcador(linha[mapa.embarcador]) : 'N/A',
         problema:       problema,
         destinatario:   mapa.destinatario ? String(linha[mapa.destinatario] || 'Cliente').trim() : 'Cliente',
+        endereco:       texto(linha, mapa.endereco, ''),
         rne:            texto(linha, mapa.rne, ''),
         statusTicket:   normalizarStatusTicket(statusTicketRaw),
         statusTicketRaw: statusTicketRaw,
