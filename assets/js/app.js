@@ -215,10 +215,20 @@
 
       const assinatura = Planilha.assinatura(planilha.cols);
       const mapaSalvo = Store.getMapeamento(assinatura);
+      const mapaDetectado = Planilha.detectarMapa(planilha.cols, Dominio.CAMPOS);
+      // Campos novos que não existiam quando o mapeamento foi salvo usam a detecção automática.
+      const mapa = mapaSalvo ? Object.assign({}, mapaSalvo) : mapaDetectado;
+      if (mapaSalvo) {
+        const usadas = new Set(Object.values(mapaSalvo).filter(Boolean));
+        Dominio.CAMPOS.forEach(campo => {
+          const col = mapaDetectado[campo.id];
+          if (!(campo.id in mapaSalvo) && col && !usadas.has(col)) { mapa[campo.id] = col; usadas.add(col); }
+        });
+      }
 
       ModalMapa.abrir({
         cols: planilha.cols,
-        mapa: mapaSalvo || Planilha.detectarMapa(planilha.cols, Dominio.CAMPOS),
+        mapa: mapa,
         foiSalvo: !!mapaSalvo,
         onFechar: () => View.resetarInputArquivo(),
         onConfirmar: mapa => {
